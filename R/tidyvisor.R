@@ -34,8 +34,9 @@
 soil_advise <- function(x, question = c("profile", "texture", "carbon", "retention", "spectra", "quality"), ...) {
   question <- rlang::arg_match(question)
   if (!is.data.frame(x)) cli::cli_abort("{.arg x} must be a data frame.")
-  rows <- list(soil_check("Rows", nrow(x)))
-  add <- function(check, value, meaning = "") rows[[length(rows) + 1]] <<- soil_check(check, value, meaning)
+  ck <- new.env()
+  ck$rows <- list(soil_check("Rows", nrow(x)))
+  add <- function(check, value, meaning = "") ck$rows[[length(ck$rows) + 1]] <- soil_check(check, value, meaning)
   if (inherits(x, "soil_profile")) {
     g <- generics::glance(x)
     add("Profiles", g$n_profiles, if (g$n_profiles < 10) "few profiles: report them individually rather than as a population" else "")
@@ -75,7 +76,7 @@ soil_advise <- function(x, question = c("profile", "texture", "carbon", "retenti
       step("Combine", "Weighted additive index", "", "soil_quality_index(data, ..., weights = ...)")
     )
   )
-  structure(list(question = question, checks = do.call(rbind, rows), advice = adv), class = "soil_advice")
+  structure(list(question = question, checks = do.call(rbind, ck$rows), advice = adv), class = "soil_advice")
 }
 
 soil_check <- function(check, value, meaning = "") tibble::tibble(check = check, value = as.character(value), meaning = meaning)
