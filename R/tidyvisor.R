@@ -26,8 +26,10 @@
 #' @return A `soil_advice` or a `soil_interpretation` object, printed as
 #'   sentences, with the advice in its `sections`.
 #' @examples
-#' prof <- soil_profile(png_profiles, id = profile, top = top,
-#'   bottom = bottom, horizon = horizon)
+#' prof <- soil_profile(png_profiles,
+#'   id = profile, top = top,
+#'   bottom = bottom, horizon = horizon
+#' )
 #' soil_advise(prof, "carbon")
 #' soil_interpret(prof)
 #' @export
@@ -144,9 +146,11 @@ soil_interpret.soil_profile <- function(x, ...) {
     "Harmonise to standard depths with soil_spline() before comparing profiles sampled at different depths.",
     "Profiles, not layers, are the independent units: summarise or model at the profile level, or use a model with profile as a random effect."
   )
-  paper <- c("Results: describe the profiles (number, depth, classification) before the properties.",
+  paper <- c(
+    "Results: describe the profiles (number, depth, classification) before the properties.",
     "Figure: properties against depth, depth increasing downwards, one line per profile.", soil_fig_rules,
-    soil_methods("the source of the profiles, laboratory methods, and how depths were harmonised"))
+    soil_methods("the source of the profiles, laboratory methods, and how depths were harmonised")
+  )
   soil_interp(list(Profiles = lines), Filter(Negate(is.null), after), paper)
 }
 
@@ -158,11 +162,15 @@ soil_interpret.soil_retention <- function(x, ...) {
     if (any(bad)) sprintf("%d fits are poor (not converged or R^2 below 0.95): %s.", sum(bad), paste(utils::head(x[[1]][bad], 6), collapse = ", ")) else "Every curve fits well (R^2 at least 0.95).",
     if (length(unique(signif(x$theta_r, 3))) == 1) sprintf("theta_r is the same (%s) for every sample: it is probably at a bound, so it is not estimated from the data; say so.", soil_num(x$theta_r[1]))
   )
-  after <- c("Compute the available water capacity between field capacity and wilting point: soil_awc(fits, thickness = ...).",
-    "Compare soils or treatments on the derived quantities (available water, air capacity) rather than on alpha and n, which are correlated.")
-  paper <- c("Results: report the van Genuchten parameters with their fit (RMSE, R^2) and the available water capacity for each soil.",
+  after <- c(
+    "Compute the available water capacity between field capacity and wilting point: soil_awc(fits, thickness = ...).",
+    "Compare soils or treatments on the derived quantities (available water, air capacity) rather than on alpha and n, which are correlated."
+  )
+  paper <- c(
+    "Results: report the van Genuchten parameters with their fit (RMSE, R^2) and the available water capacity for each soil.",
     "Figure: water content against log pressure head with the fitted curves: autoplot(fits)", soil_fig_rules,
-    soil_methods("the pressure heads measured, the van Genuchten-Mualem model (m = 1 - 1/n) and the heads for field capacity and wilting point"))
+    soil_methods("the pressure heads measured, the van Genuchten-Mualem model (m = 1 - 1/n) and the heads for field capacity and wilting point")
+  )
   soil_interp(list(`Water retention` = Filter(Negate(is.null), lines)), after, paper)
 }
 # nolint end
