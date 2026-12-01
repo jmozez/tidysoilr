@@ -253,10 +253,10 @@ dplyr::bind_rows(preds) |> soil_metrics(clay, .pred)
 #> # A tibble: 4 × 3
 #>   .metric .estimator .estimate
 #>   <chr>   <chr>          <dbl>
-#> 1 rmse    standard       2.88 
-#> 2 sep     standard       2.89 
-#> 3 rpiq    standard       6.95 
-#> 4 ccc     standard       0.980
+#> 1 rmse    standard       2.37 
+#> 2 sep     standard       2.37 
+#> 3 rpiq    standard       8.46 
+#> 4 ccc     standard       0.987
 ```
 
 ## Data
