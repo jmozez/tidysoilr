@@ -10,6 +10,13 @@
 * New `soil_infiltration_fit()` fits the Philip, Horton and Kostiakov
   infiltration equations to infiltrometer readings and compares them by
   AIC.
+* `soil_nir` is regenerated with organic carbon darkening the spectra
+  multiplicatively. The old simulation subtracted a fixed amount, so the
+  visible range of the five samples richest in carbon fell below zero and
+  was clipped flat at 0.01 reflectance. Clay, organic carbon, profiles and
+  coordinates are unchanged.
+* `soil_advise()` and `soil_interpret()` advise on and explain soil
+  analyses, for tidyvisor.
 
 # tidysoilr 0.1.0
 
