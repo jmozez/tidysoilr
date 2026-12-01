@@ -185,6 +185,16 @@ prof |>
 #> 13 Luvisol       0        0      4           3    high
 ```
 
+## Ask tidyvisor
+
+`soil_interpret()` explains a result in plain sentences: the profiles
+and their depth issues, or the water retention fits, what to check next
+and how to report it, with the figure and methods for the paper.
+`soil_advise()` recommends the analysis (texture as log-ratios, carbon
+stocks to a fixed depth, profile-aware validation of spectral models)
+before it is run. With [tidyvisor](https://tidyvisor.in4metrix.dev)
+installed, `tidyvisor()` calls them for you.
+
 ## Example: water retention
 
 ``` r
