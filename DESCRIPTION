@@ -46,6 +46,7 @@ Suggests:
     aqp,
     dials,
     knitr,
+    resemble (>= 3.0.0),
     rmarkdown,
     sf,
     testthat (>= 3.0.0),

@@ -10,6 +10,10 @@
 * New `soil_infiltration_fit()` fits the Philip, Horton and Kostiakov
   infiltration equations to infiltrometer readings and compares them by
   AIC.
+* `soil_mbl()`: memory-based learning for soil spectra (Ramirez-Lopez et al.
+  2013): each new spectrum is predicted by a local PLS model fitted to its
+  nearest neighbours in a spectral library, found by Mahalanobis distance on
+  principal component scores. Predictions match `resemble::mbl()`.
 * `soil_nir` is regenerated with organic carbon darkening the spectra
   multiplicatively. The old simulation subtracted a fixed amount, so the
   visible range of the five samples richest in carbon fell below zero and
