@@ -1,0 +1,13 @@
+bibentry(
+  bibtype = "Manual",
+  key = "tidysoilr",
+  title = "tidysoilr: Tidy Tools for Soil Analysis",
+  author = person("Jimmy", "Moses", email = "jimmy.moses@pnguot.ac.pg", comment = c(ORCID = "0000-0003-3342-2384")),
+  year = "2026",
+  note = paste("R package version", meta$Version),
+  url = "https://tidysoilr.in4metrix.dev/",
+  textVersion = paste0(
+    "Moses, J. (2026). tidysoilr: Tidy Tools for Soil Analysis. ",
+    "R package version ", meta$Version, ". https://tidysoilr.in4metrix.dev/"
+  )
+)
