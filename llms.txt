@@ -1,0 +1,511 @@
+# tidysoilr
+
+tidysoilr brings everyday soil laboratory, profile and spectroscopy
+calculations into the tidyverse and tidymodels:
+
+| Topic | Functions |
+|----|----|
+| Data classes | [`soil_profile()`](https://tidysoilr.in4metrix.dev/reference/soil_profile.md), [`soil_spectra()`](https://tidysoilr.in4metrix.dev/reference/soil_spectra.md), `<soil_retention>`, [`soil_as_aqp()`](https://tidysoilr.in4metrix.dev/reference/soil_as_aqp.md) |
+| Profiles | [`soil_profile_check()`](https://tidysoilr.in4metrix.dev/reference/soil_profile_check.md), [`soil_slice()`](https://tidysoilr.in4metrix.dev/reference/soil_slice.md), [`soil_depth_mean()`](https://tidysoilr.in4metrix.dev/reference/soil_depth_mean.md) |
+| Texture | [`soil_texture_class()`](https://tidysoilr.in4metrix.dev/reference/soil_texture_class.md) (USDA and FAO), [`soil_texture_polygons()`](https://tidysoilr.in4metrix.dev/reference/soil_texture_polygons.md), [`soil_texture_ilr()`](https://tidysoilr.in4metrix.dev/reference/soil_texture_ilr.md), [`soil_texture_ilr_inv()`](https://tidysoilr.in4metrix.dev/reference/soil_texture_ilr_inv.md) |
+| Particle-size analysis | [`soil_hydrometer()`](https://tidysoilr.in4metrix.dev/reference/soil_hydrometer.md), [`soil_pipette()`](https://tidysoilr.in4metrix.dev/reference/soil_pipette.md) |
+| Physics and pedotransfer | [`soil_bulk_density()`](https://tidysoilr.in4metrix.dev/reference/soil_bulk_density.md), [`soil_porosity()`](https://tidysoilr.in4metrix.dev/reference/soil_porosity.md), [`soil_ptf_saxton()`](https://tidysoilr.in4metrix.dev/reference/soil_ptf_saxton.md), [`soil_ptf_bd()`](https://tidysoilr.in4metrix.dev/reference/soil_ptf_bd.md) |
+| Water retention | [`soil_vg_fit()`](https://tidysoilr.in4metrix.dev/reference/soil_vg_fit.md), [`soil_vg_theta()`](https://tidysoilr.in4metrix.dev/reference/soil_vg_theta.md), [`soil_awc()`](https://tidysoilr.in4metrix.dev/reference/soil_awc.md) |
+| Carbon and depth harmonisation | [`soil_spline()`](https://tidysoilr.in4metrix.dev/reference/soil_spline.md), [`soil_carbon_stock()`](https://tidysoilr.in4metrix.dev/reference/soil_carbon_stock.md), [`soil_carbon_total()`](https://tidysoilr.in4metrix.dev/reference/soil_carbon_total.md) |
+| Fertility | [`soil_base_saturation()`](https://tidysoilr.in4metrix.dev/reference/soil_base_saturation.md), [`soil_ph_class()`](https://tidysoilr.in4metrix.dev/reference/soil_ph_class.md), [`soil_fertility_rating()`](https://tidysoilr.in4metrix.dev/reference/soil_fertility_rating.md), [`soil_fertility_thresholds()`](https://tidysoilr.in4metrix.dev/reference/soil_fertility_thresholds.md), [`soil_nutrient_index()`](https://tidysoilr.in4metrix.dev/reference/soil_nutrient_index.md) |
+| Spectroscopy | [`soil_absorbance()`](https://tidysoilr.in4metrix.dev/reference/soil_absorbance.md), [`soil_snv()`](https://tidysoilr.in4metrix.dev/reference/soil_snv.md), [`soil_msc()`](https://tidysoilr.in4metrix.dev/reference/soil_msc.md), [`soil_savgol()`](https://tidysoilr.in4metrix.dev/reference/soil_savgol.md), [`soil_resample()`](https://tidysoilr.in4metrix.dev/reference/soil_resample.md), [`soil_continuum_removal()`](https://tidysoilr.in4metrix.dev/reference/soil_continuum_removal.md) |
+| Soil quality | [`soil_quality_index()`](https://tidysoilr.in4metrix.dev/reference/soil_quality_index.md), [`sqi_more()`](https://tidysoilr.in4metrix.dev/reference/sqi_more.md), [`sqi_less()`](https://tidysoilr.in4metrix.dev/reference/sqi_more.md), [`sqi_optimum()`](https://tidysoilr.in4metrix.dev/reference/sqi_more.md), [`soil_mds()`](https://tidysoilr.in4metrix.dev/reference/soil_mds.md) |
+| recipes | [`step_soil_snv()`](https://tidysoilr.in4metrix.dev/reference/step_soil_snv.md), [`step_soil_savgol()`](https://tidysoilr.in4metrix.dev/reference/step_soil_savgol.md), [`step_soil_ilr()`](https://tidysoilr.in4metrix.dev/reference/step_soil_ilr.md), [`step_soil_texture()`](https://tidysoilr.in4metrix.dev/reference/step_soil_texture.md) |
+| rsample | [`soil_profile_cv()`](https://tidysoilr.in4metrix.dev/reference/soil_profile_cv.md), [`soil_spatial_block_cv()`](https://tidysoilr.in4metrix.dev/reference/soil_spatial_block_cv.md), [`soil_kennard_stone()`](https://tidysoilr.in4metrix.dev/reference/soil_kennard_stone.md) |
+| yardstick | [`sep()`](https://tidysoilr.in4metrix.dev/reference/sep.md) (bias-corrected standard error of prediction), [`texture_adjacent_accuracy()`](https://tidysoilr.in4metrix.dev/reference/texture_adjacent_accuracy.md) |
+| parsnip | [`soil_pls()`](https://tidysoilr.in4metrix.dev/reference/soil_pls.md) (engine `"nipals"`) |
+| broom and ggplot2 | [`tidy()`](https://generics.r-lib.org/reference/tidy.html), [`glance()`](https://generics.r-lib.org/reference/glance.html), [`augment()`](https://generics.r-lib.org/reference/augment.html), [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html) and [`soil_texture_triangle()`](https://tidysoilr.in4metrix.dev/reference/soil_texture_triangle.md) |
+
+Every function takes a data frame first, so it works with the native
+pipe, and selects columns with tidy evaluation. All calculations are
+written in base R, so the package needs no compiled spatial or
+chemometric libraries; sf and aqp are used only when you ask for them.
+
+## Why tidysoilr?
+
+R already has excellent soil packages: aqp and soilDB for profiles and
+US soil data, soiltexture for texture triangles, mpspline2 and ithir for
+depth splines, prospectr for spectra and soilphysics for water
+retention. They mostly work on matrices, lists or S4 objects, so they
+sit awkwardly in a dplyr and tidymodels pipeline. tidysoilr adds
+depth-aware tibbles that survive dplyr verbs, log-ratio handling of
+texture, spectral preprocessing as recipes steps that can be tuned and
+reapplied to new samples, resampling that respects profiles and space,
+and a PLS model with no Bioconductor dependency. The full survey and
+scope are in
+[`inst/design.md`](https://tidysoilr.in4metrix.dev/inst/design.md).
+
+## Installation
+
+Install the development version from GitHub:
+
+``` r
+
+# install.packages("pak")
+pak::pak("jmozez/tidysoilr")
+```
+
+## Example: Papua New Guinea soil profiles
+
+`png_profiles` holds real laboratory data for 32 profiles from Papua New
+Guinea, from the ISRIC WoSIS database.
+
+``` r
+
+library(tidysoilr)
+
+prof <- soil_profile(png_profiles, id = profile, top = top, bottom = bottom,
+  horizon = horizon)
+prof
+#> # A <soil_profile>: 150 × 25
+#> # Profiles:         32 (id: profile)
+#> # Depths:           0 to 402 (top, bottom)
+#>    profile dataset licence       wosis_id  year   lon   lat wrb_group usda_order
+#>    <chr>   <chr>   <chr>            <int> <int> <dbl> <dbl> <chr>     <chr>     
+#>  1 82P0793 US-NCSS US Public Do…  1052498  1982  145. -6.03 <NA>      <NA>      
+#>  2 82P0793 US-NCSS US Public Do…  1052498  1982  145. -6.03 <NA>      <NA>      
+#>  3 82P0793 US-NCSS US Public Do…  1052498  1982  145. -6.03 <NA>      <NA>      
+#>  4 82P0793 US-NCSS US Public Do…  1052498  1982  145. -6.03 <NA>      <NA>      
+#>  5 82P0793 US-NCSS US Public Do…  1052498  1982  145. -6.03 <NA>      <NA>      
+#>  6 82P0794 US-NCSS US Public Do…  1052492  1982  145. -6.03 <NA>      <NA>      
+#>  7 82P0794 US-NCSS US Public Do…  1052492  1982  145. -6.03 <NA>      <NA>      
+#>  8 82P0794 US-NCSS US Public Do…  1052492  1982  145. -6.03 <NA>      <NA>      
+#>  9 82P0794 US-NCSS US Public Do…  1052492  1982  145. -6.03 <NA>      <NA>      
+#> 10 82P0794 US-NCSS US Public Do…  1052492  1982  145. -6.03 <NA>      <NA>      
+#> # ℹ 140 more rows
+#> # ℹ 16 more variables: horizon <chr>, top <dbl>, bottom <dbl>, sand <dbl>,
+#> #   silt <dbl>, clay <dbl>, coarse_frag <dbl>, oc <dbl>, total_n <dbl>,
+#> #   bulk_density <dbl>, ph_water <dbl>, ph_kcl <dbl>, cec <dbl>, ecec <dbl>,
+#> #   theta_33 <dbl>, theta_1500 <dbl>
+glance(prof)
+#> # A tibble: 1 × 5
+#>   n_profiles n_layers median_depth max_depth n_issues
+#>        <int>    <int>        <dbl>     <dbl>    <int>
+#> 1         32      150         142.       402        2
+```
+
+Texture classes and the texture triangle:
+
+``` r
+
+prof |>
+  soil_texture_class(sand, silt, clay) |>
+  dplyr::count(texture, sort = TRUE)
+#> # A tibble: 12 × 2
+#>    texture             n
+#>    <fct>           <int>
+#>  1 clay               90
+#>  2 loam                9
+#>  3 clay loam           9
+#>  4 silt loam           8
+#>  5 silty clay loam     7
+#>  6 sandy loam          6
+#>  7 sandy clay loam     5
+#>  8 sand                4
+#>  9 silty clay          4
+#> 10 <NA>                4
+#> 11 silt                2
+#> 12 sandy clay          2
+
+soil_texture_triangle(png_profiles, sand, silt, clay, colour = wrb_group)
+```
+
+![](reference/figures/README-texture-1.png)
+
+Harmonise organic carbon to the GlobalSoilMap depths with equal-area
+splines, then compute carbon stocks to 30 cm:
+
+``` r
+
+soil_spline(prof, oc, clay, depths = c(0, 5, 15, 30, 60, 100)) |>
+  dplyr::filter(profile == "PG0021")
+#> # A <soil_profile>: 5 × 5
+#> # Profiles:         1 (id: profile)
+#> # Depths:           0 to 100 (top, bottom)
+#>   profile   top bottom     oc  clay
+#>   <chr>   <dbl>  <dbl>  <dbl> <dbl>
+#> 1 PG0021      0      5 10.2    37.6
+#> 2 PG0021      5     15  7.79   41.4
+#> 3 PG0021     15     30  3.51   46.1
+#> 4 PG0021     30     60  0.787  39.6
+#> 5 PG0021     60    100  1.01   21.5
+
+prof |>
+  soil_carbon_stock(oc, bulk_density, coarse = coarse_frag) |>
+  soil_carbon_total(soc_stock, from = 0, to = 30) |>
+  dplyr::filter(coverage == 1)
+#> # A tibble: 6 × 5
+#>   profile  from    to soc_stock coverage
+#>   <chr>   <dbl> <dbl>     <dbl>    <dbl>
+#> 1 82P0793     0    30      163.        1
+#> 2 82P0794     0    30      133.        1
+#> 3 82P0795     0    30      180.        1
+#> 4 82P0798     0    30      296.        1
+#> 5 82P0800     0    30      185.        1
+#> 6 82P0802     0    30      269.        1
+```
+
+Fertility ratings and Parker’s nutrient index by soil group:
+
+``` r
+
+prof |>
+  soil_fertility_rating(cec) |>
+  soil_nutrient_index(cec_rating, .by = wrb_group) |>
+  dplyr::filter(!is.na(wrb_group))
+#> # A tibble: 13 × 6
+#>    wrb_group n_low n_medium n_high nutrient_index status
+#>    <chr>     <int>    <int>  <int>          <dbl> <fct> 
+#>  1 Phaeozem      0        1      3           2.75 high  
+#>  2 Leptosol      0        0      2           3    high  
+#>  3 Lixisol       4        5      0           1.56 low   
+#>  4 Acrisol       1        9      4           2.21 medium
+#>  5 Andosol       0        2     11           2.85 high  
+#>  6 Umbrisol      6        1      1           1.38 low   
+#>  7 Fluvisol      1        5      4           2.3  medium
+#>  8 Nitisol       0        4      2           2.33 high  
+#>  9 Vertisol      0        1      8           2.89 high  
+#> 10 Cambisol      0        4      6           2.6  high  
+#> 11 Ferralsol     3        3      0           1.5  low   
+#> 12 Histosol      0        0      1           3    high  
+#> 13 Luvisol       0        0      4           3    high
+```
+
+## Example: water retention
+
+``` r
+
+fits <- soil_vg_fit(soil_retention_lab, h = h_cm, theta = theta, .by = sample)
+fits |> soil_awc(thickness = 30) |> dplyr::select(sample, alpha, n, awc, awc_mm)
+#> # A tibble: 12 × 5
+#>    sample   alpha     n     awc awc_mm
+#>    <chr>    <dbl> <dbl>   <dbl>  <dbl>
+#>  1 S01    0.174    2.23 0.00271  0.813
+#>  2 S02    0.162    2.30 0.00223  0.668
+#>  3 S03    0.115    2.39 0.00223  0.668
+#>  4 S04    0.121    2.26 0.00338  1.01 
+#>  5 S05    0.0792   1.86 0.0206   6.19 
+#>  6 S06    0.0788   1.86 0.0209   6.26 
+#>  7 S07    0.0372   1.56 0.0749  22.5  
+#>  8 S08    0.0374   1.55 0.0766  23.0  
+#>  9 S09    0.0215   1.35 0.148   44.4  
+#> 10 S10    0.0203   1.44 0.125   37.4  
+#> 11 S11    0.00788  1.10 0.0786  23.6  
+#> 12 S12    0.00950  1.14 0.0690  20.7
+autoplot(fits)
+```
+
+![](reference/figures/README-retention-1.png)
+
+## Example: a tidymodels spectroscopy calibration
+
+Spectral preprocessing as recipes steps, a PLS model and resampling that
+keeps the samples of a profile together:
+
+``` r
+
+library(recipes)
+library(parsnip)
+
+nir <- soil_nir[c("profile", "clay", grep("^nm_", names(soil_nir), value = TRUE))]
+
+rec <- recipe(clay ~ ., data = nir) |>
+  update_role(profile, new_role = "id") |>
+  step_soil_snv(starts_with("nm_")) |>
+  step_soil_savgol(starts_with("nm_"), window = 7, deriv = 1)
+
+model <- soil_pls(num_comp = 6) |> set_engine("nipals")
+wf <- workflows::workflow(rec, model)
+
+set.seed(1)
+folds <- soil_profile_cv(nir, id = profile, v = 5)
+soil_metrics <- yardstick::metric_set(yardstick::rmse, sep, yardstick::rpiq,
+  yardstick::ccc)
+
+preds <- lapply(folds$splits, function(split) {
+  fitted <- fit(wf, rsample::analysis(split))
+  test <- rsample::assessment(split)
+  dplyr::bind_cols(test["clay"], predict(fitted, test))
+})
+dplyr::bind_rows(preds) |> soil_metrics(clay, .pred)
+#> # A tibble: 4 × 3
+#>   .metric .estimator .estimate
+#>   <chr>   <chr>          <dbl>
+#> 1 rmse    standard       2.88 
+#> 2 sep     standard       2.89 
+#> 3 rpiq    standard       6.95 
+#> 4 ccc     standard       0.980
+```
+
+## Data
+
+| Dataset | Content | Source and licence |
+|----|----|----|
+| `png_profiles` | 150 layers of 32 profiles from Papua New Guinea, 1967 to 1983: texture, organic carbon, nitrogen, bulk density, pH, CEC, water retention | Real. ISRIC WoSIS (Batjes et al. 2024). ISRIC-WISE profiles under CC BY 3.0; USDA NCSS profiles in the US public domain |
+| `soil_retention_lab` | Water retention curves of 12 samples | Simulated from Carsel and Parrish (1988) class parameters |
+| `soil_hydrometer_lab` | Hydrometer readings of 24 samples | Simulated |
+| `soil_nir` | Vis-NIR reflectance spectra of 120 samples from 30 profiles | Simulated |
+| `soil_quality_trial` | Topsoil indicators for 36 plots under three land uses | Simulated |
+
+`data-raw/make_data.R` documents how each dataset was made. When you use
+`png_profiles`, please cite WoSIS and the WISE and NCSS source databases
+as given in
+[`?png_profiles`](https://tidysoilr.in4metrix.dev/reference/png_profiles.md).
+
+## Companion packages
+
+tidysoilr works alongside the author’s other tidy packages, all
+optional:
+
+- [tidymapr](https://tidymapr.in4metrix.dev) is the spatial and remote
+  sensing companion. Use it to map tidysoilr results, such as profile
+  sites, carbon stocks and spline outputs, and to bring in SoilGrids
+  layers and other soil maps.
+- [tidyvisor](https://github.com/jmozez/tidyvisor) is the advisor that
+  suggests which analysis fits a question and data set.
+
+## Licence
+
+MIT © Jimmy Moses
+
+# Package index
+
+## All functions
+
+- [`autoplot(`*`<soil_profile>`*`)`](https://tidysoilr.in4metrix.dev/reference/autoplot.soil_profile.md)
+  : Plot soil profiles
+
+- [`autoplot(`*`<soil_retention>`*`)`](https://tidysoilr.in4metrix.dev/reference/autoplot.soil_retention.md)
+  : Plot fitted water retention curves
+
+- [`autoplot(`*`<soil_spectra>`*`)`](https://tidysoilr.in4metrix.dev/reference/autoplot.soil_spectra.md)
+  : Plot soil spectra
+
+- [`glance(`*`<soil_profile>`*`)`](https://tidysoilr.in4metrix.dev/reference/glance.soil_profile.md)
+  : Glance at a soil profile table
+
+- [`is_soil_profile()`](https://tidysoilr.in4metrix.dev/reference/is_soil_profile.md)
+  [`is_soil_spectra()`](https://tidysoilr.in4metrix.dev/reference/is_soil_profile.md)
+  [`is_soil_retention()`](https://tidysoilr.in4metrix.dev/reference/is_soil_profile.md)
+  : Test for tidysoilr classes
+
+- [`png_profiles`](https://tidysoilr.in4metrix.dev/reference/png_profiles.md)
+  : Soil profiles from Papua New Guinea (WoSIS)
+
+- [`predict(`*`<soil_pls_fit>`*`)`](https://tidysoilr.in4metrix.dev/reference/predict.soil_pls_fit.md)
+  : Predict from a fitted PLS model
+
+- [`predict(`*`<soil_retention>`*`)`](https://tidysoilr.in4metrix.dev/reference/predict.soil_retention.md)
+  : Predict water content from fitted retention curves
+
+- [`sep()`](https://tidysoilr.in4metrix.dev/reference/sep.md)
+  [`sep_vec()`](https://tidysoilr.in4metrix.dev/reference/sep.md) :
+  Standard error of prediction (bias-corrected)
+
+- [`soil_absorbance()`](https://tidysoilr.in4metrix.dev/reference/soil_absorbance.md)
+  : Convert reflectance to absorbance
+
+- [`soil_as_aqp()`](https://tidysoilr.in4metrix.dev/reference/soil_as_aqp.md)
+  : Convert a soil profile table to an aqp SoilProfileCollection
+
+- [`soil_awc()`](https://tidysoilr.in4metrix.dev/reference/soil_awc.md)
+  : Available water capacity from fitted retention curves
+
+- [`soil_base_saturation()`](https://tidysoilr.in4metrix.dev/reference/soil_base_saturation.md)
+  : Exchangeable bases, base saturation and sodicity
+
+- [`soil_bulk_density()`](https://tidysoilr.in4metrix.dev/reference/soil_bulk_density.md)
+  : Bulk density from core samples
+
+- [`soil_carbon_esm()`](https://tidysoilr.in4metrix.dev/reference/soil_carbon_esm.md)
+  : Organic carbon stocks on an equivalent soil mass basis
+
+- [`soil_carbon_stock()`](https://tidysoilr.in4metrix.dev/reference/soil_carbon_stock.md)
+  : Soil organic carbon stock of each layer
+
+- [`soil_carbon_total()`](https://tidysoilr.in4metrix.dev/reference/soil_carbon_total.md)
+  : Total stock to a fixed depth
+
+- [`soil_continuum_removal()`](https://tidysoilr.in4metrix.dev/reference/soil_continuum_removal.md)
+  : Continuum removal
+
+- [`soil_depth_mean()`](https://tidysoilr.in4metrix.dev/reference/soil_depth_mean.md)
+  : Depth-weighted mean of soil properties
+
+- [`soil_fertility_rating()`](https://tidysoilr.in4metrix.dev/reference/soil_fertility_rating.md)
+  : Rate soil test values against fertility thresholds
+
+- [`soil_fertility_thresholds()`](https://tidysoilr.in4metrix.dev/reference/soil_fertility_thresholds.md)
+  : Default fertility rating thresholds
+
+- [`soil_hydrometer()`](https://tidysoilr.in4metrix.dev/reference/soil_hydrometer.md)
+  : Particle-size distribution from hydrometer readings
+
+- [`soil_hydrometer_lab`](https://tidysoilr.in4metrix.dev/reference/soil_hydrometer_lab.md)
+  : Hydrometer particle-size readings (simulated)
+
+- [`soil_infiltration_fit()`](https://tidysoilr.in4metrix.dev/reference/soil_infiltration_fit.md)
+  : Fit infiltration models to cumulative infiltration
+
+- [`soil_kennard_stone()`](https://tidysoilr.in4metrix.dev/reference/soil_kennard_stone.md)
+  : Kennard-Stone calibration and validation split
+
+- [`soil_mds()`](https://tidysoilr.in4metrix.dev/reference/soil_mds.md)
+  : Minimum data set of soil quality indicators by principal components
+
+- [`soil_msc()`](https://tidysoilr.in4metrix.dev/reference/soil_msc.md)
+  : Multiplicative scatter correction
+
+- [`soil_nir`](https://tidysoilr.in4metrix.dev/reference/soil_nir.md) :
+  Visible and near-infrared soil spectra (simulated)
+
+- [`soil_nutrient_index()`](https://tidysoilr.in4metrix.dev/reference/soil_nutrient_index.md)
+  : Parker's nutrient index
+
+- [`soil_ph_class()`](https://tidysoilr.in4metrix.dev/reference/soil_ph_class.md)
+  : Soil reaction class from pH
+
+- [`soil_pipette()`](https://tidysoilr.in4metrix.dev/reference/soil_pipette.md)
+  : Particle-size distribution from pipette analysis
+
+- [`soil_pls()`](https://tidysoilr.in4metrix.dev/reference/soil_pls.md)
+  : Partial least squares regression for soil spectroscopy
+
+- [`tidy(`*`<soil_pls_fit>`*`)`](https://tidysoilr.in4metrix.dev/reference/soil_pls_broom.md)
+  [`glance(`*`<soil_pls_fit>`*`)`](https://tidysoilr.in4metrix.dev/reference/soil_pls_broom.md)
+  [`augment(`*`<soil_pls_fit>`*`)`](https://tidysoilr.in4metrix.dev/reference/soil_pls_broom.md)
+  : Tidy, glance at and augment PLS fits
+
+- [`soil_pls_fit()`](https://tidysoilr.in4metrix.dev/reference/soil_pls_fit.md)
+  :
+
+  Fit engine for
+  [`soil_pls()`](https://tidysoilr.in4metrix.dev/reference/soil_pls.md)
+
+- [`soil_porosity()`](https://tidysoilr.in4metrix.dev/reference/soil_porosity.md)
+  : Total porosity, air-filled porosity and water-filled pore space
+
+- [`soil_profile()`](https://tidysoilr.in4metrix.dev/reference/soil_profile.md)
+  : Soil profile (horizon) table
+
+- [`soil_profile_check()`](https://tidysoilr.in4metrix.dev/reference/soil_profile_check.md)
+  : Check soil profiles for depth errors
+
+- [`soil_profile_cv()`](https://tidysoilr.in4metrix.dev/reference/soil_profile_cv.md)
+  : Profile-grouped cross-validation
+
+- [`soil_ptf_bd()`](https://tidysoilr.in4metrix.dev/reference/soil_ptf_bd.md)
+  : Bulk density pedotransfer functions from organic carbon
+
+- [`soil_ptf_saxton()`](https://tidysoilr.in4metrix.dev/reference/soil_ptf_saxton.md)
+  : Saxton and Rawls (2006) pedotransfer functions
+
+- [`soil_quality_index()`](https://tidysoilr.in4metrix.dev/reference/soil_quality_index.md)
+  : Additive soil quality index
+
+- [`soil_quality_trial`](https://tidysoilr.in4metrix.dev/reference/soil_quality_trial.md)
+  : Soil quality indicators under three land uses (simulated)
+
+- [`soil_resample()`](https://tidysoilr.in4metrix.dev/reference/soil_resample.md)
+  : Resample spectra to new wavelengths
+
+- [`tidy(`*`<soil_retention>`*`)`](https://tidysoilr.in4metrix.dev/reference/soil_retention_broom.md)
+  [`glance(`*`<soil_retention>`*`)`](https://tidysoilr.in4metrix.dev/reference/soil_retention_broom.md)
+  [`augment(`*`<soil_retention>`*`)`](https://tidysoilr.in4metrix.dev/reference/soil_retention_broom.md)
+  : Tidy, glance at and augment water retention fits
+
+- [`soil_retention_lab`](https://tidysoilr.in4metrix.dev/reference/soil_retention_lab.md)
+  : Laboratory water retention curves (simulated)
+
+- [`soil_savgol()`](https://tidysoilr.in4metrix.dev/reference/soil_savgol.md)
+  : Savitzky-Golay smoothing and derivatives
+
+- [`soil_slice()`](https://tidysoilr.in4metrix.dev/reference/soil_slice.md)
+  : Slice profiles into regular depth increments
+
+- [`soil_snv()`](https://tidysoilr.in4metrix.dev/reference/soil_snv.md)
+  : Standard normal variate
+
+- [`soil_spatial_block_cv()`](https://tidysoilr.in4metrix.dev/reference/soil_spatial_block_cv.md)
+  : Spatial block cross-validation
+
+- [`soil_spectra()`](https://tidysoilr.in4metrix.dev/reference/soil_spectra.md)
+  : Soil spectra table
+
+- [`soil_spline()`](https://tidysoilr.in4metrix.dev/reference/soil_spline.md)
+  : Equal-area quadratic splines for depth harmonisation
+
+- [`soil_texture_class()`](https://tidysoilr.in4metrix.dev/reference/soil_texture_class.md)
+  : Soil texture class from sand, silt and clay
+
+- [`soil_texture_ilr()`](https://tidysoilr.in4metrix.dev/reference/soil_texture_ilr.md)
+  : Isometric log-ratio coordinates for soil texture
+
+- [`soil_texture_ilr_inv()`](https://tidysoilr.in4metrix.dev/reference/soil_texture_ilr_inv.md)
+  : Back-transform isometric log-ratio coordinates to sand, silt and
+  clay
+
+- [`soil_texture_polygons()`](https://tidysoilr.in4metrix.dev/reference/soil_texture_polygons.md)
+  : Texture triangle class boundaries
+
+- [`soil_texture_triangle()`](https://tidysoilr.in4metrix.dev/reference/soil_texture_triangle.md)
+  : Texture triangle plot
+
+- [`soil_vg_conductivity()`](https://tidysoilr.in4metrix.dev/reference/soil_vg_conductivity.md)
+  : Mualem-van Genuchten unsaturated hydraulic conductivity
+
+- [`soil_vg_fit()`](https://tidysoilr.in4metrix.dev/reference/soil_vg_fit.md)
+  : Fit van Genuchten water retention curves
+
+- [`soil_vg_theta()`](https://tidysoilr.in4metrix.dev/reference/soil_vg_theta.md)
+  : van Genuchten water retention function
+
+- [`sqi_more()`](https://tidysoilr.in4metrix.dev/reference/sqi_more.md)
+  [`sqi_less()`](https://tidysoilr.in4metrix.dev/reference/sqi_more.md)
+  [`sqi_optimum()`](https://tidysoilr.in4metrix.dev/reference/sqi_more.md)
+  : Scoring functions for soil quality indicators
+
+- [`step_soil_ilr()`](https://tidysoilr.in4metrix.dev/reference/step_soil_ilr.md)
+  [`prep(`*`<step_soil_ilr>`*`)`](https://tidysoilr.in4metrix.dev/reference/step_soil_ilr.md)
+  [`bake(`*`<step_soil_ilr>`*`)`](https://tidysoilr.in4metrix.dev/reference/step_soil_ilr.md)
+  [`print(`*`<step_soil_ilr>`*`)`](https://tidysoilr.in4metrix.dev/reference/step_soil_ilr.md)
+  [`tidy(`*`<step_soil_ilr>`*`)`](https://tidysoilr.in4metrix.dev/reference/step_soil_ilr.md)
+  [`required_pkgs(`*`<step_soil_ilr>`*`)`](https://tidysoilr.in4metrix.dev/reference/step_soil_ilr.md)
+  : Isometric log-ratio recipe step for soil texture
+
+- [`step_soil_savgol()`](https://tidysoilr.in4metrix.dev/reference/step_soil_savgol.md)
+  [`prep(`*`<step_soil_savgol>`*`)`](https://tidysoilr.in4metrix.dev/reference/step_soil_savgol.md)
+  [`bake(`*`<step_soil_savgol>`*`)`](https://tidysoilr.in4metrix.dev/reference/step_soil_savgol.md)
+  [`print(`*`<step_soil_savgol>`*`)`](https://tidysoilr.in4metrix.dev/reference/step_soil_savgol.md)
+  [`tidy(`*`<step_soil_savgol>`*`)`](https://tidysoilr.in4metrix.dev/reference/step_soil_savgol.md)
+  [`required_pkgs(`*`<step_soil_savgol>`*`)`](https://tidysoilr.in4metrix.dev/reference/step_soil_savgol.md)
+  : Savitzky-Golay recipe step
+
+- [`step_soil_snv()`](https://tidysoilr.in4metrix.dev/reference/step_soil_snv.md)
+  [`prep(`*`<step_soil_snv>`*`)`](https://tidysoilr.in4metrix.dev/reference/step_soil_snv.md)
+  [`bake(`*`<step_soil_snv>`*`)`](https://tidysoilr.in4metrix.dev/reference/step_soil_snv.md)
+  [`print(`*`<step_soil_snv>`*`)`](https://tidysoilr.in4metrix.dev/reference/step_soil_snv.md)
+  [`tidy(`*`<step_soil_snv>`*`)`](https://tidysoilr.in4metrix.dev/reference/step_soil_snv.md)
+  [`required_pkgs(`*`<step_soil_snv>`*`)`](https://tidysoilr.in4metrix.dev/reference/step_soil_snv.md)
+  : Standard normal variate recipe step
+
+- [`step_soil_texture()`](https://tidysoilr.in4metrix.dev/reference/step_soil_texture.md)
+  [`prep(`*`<step_soil_texture>`*`)`](https://tidysoilr.in4metrix.dev/reference/step_soil_texture.md)
+  [`bake(`*`<step_soil_texture>`*`)`](https://tidysoilr.in4metrix.dev/reference/step_soil_texture.md)
+  [`print(`*`<step_soil_texture>`*`)`](https://tidysoilr.in4metrix.dev/reference/step_soil_texture.md)
+  [`tidy(`*`<step_soil_texture>`*`)`](https://tidysoilr.in4metrix.dev/reference/step_soil_texture.md)
+  [`required_pkgs(`*`<step_soil_texture>`*`)`](https://tidysoilr.in4metrix.dev/reference/step_soil_texture.md)
+  : Texture class recipe step
+
+- [`texture_adjacent_accuracy()`](https://tidysoilr.in4metrix.dev/reference/texture_adjacent_accuracy.md)
+  [`texture_adjacent_accuracy_vec()`](https://tidysoilr.in4metrix.dev/reference/texture_adjacent_accuracy.md)
+  : Texture class accuracy allowing adjacent classes
+
+- [`tidy(`*`<soil_spectra>`*`)`](https://tidysoilr.in4metrix.dev/reference/tidy.soil_spectra.md)
+  : Tidy a soil spectra table into long format
+
