@@ -1,5 +1,8 @@
 # tidysoilr (development version)
 
+* Installation instructions now recommend r-universe binaries, so no
+  Rtools, Xcode or compiler is needed, and there is a new Installation and
+  troubleshooting article.
 * New `soil_carbon_esm()` computes organic carbon stocks on an equivalent
   soil mass basis (Ellert and Bettany 1995; Wendt and Hauser 2013), with
   linear or monotone cubic spline interpolation of cumulative carbon
