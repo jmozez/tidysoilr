@@ -41,7 +41,7 @@ repo:
 navbar:
   bg: dark
   structure:
-    left: [reference, news, ecosystem, search, github]
+    left: [install, reference, news, ecosystem, search, github]
     right: []
   components:
     ecosystem:
@@ -74,6 +74,11 @@ navbar:
         - text: "tidysoilr: Soil analysis"
           icon: fa-mountain
           href: https://tidysoilr.in4metrix.dev/
+    install:
+      text: Install
+      icon: fa-download
+      aria-label: Installation and troubleshooting
+      href: articles/installation.html
     github:
       icon: fa-github
       aria-label: Source code on GitHub
@@ -81,6 +86,12 @@ navbar:
     news:
       text: News
       href: news/index.html
+
+articles:
+  - title: Getting started
+    navbar: ~
+    contents:
+      - articles/installation
 
 home:
   title: "tidysoilr: Tidy Tools for Soil Analysis"
