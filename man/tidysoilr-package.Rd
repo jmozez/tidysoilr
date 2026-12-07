@@ -43,6 +43,7 @@ no compiled spatial or chemometric libraries are needed.
 \seealso{
 Useful links:
 \itemize{
+  \item \url{https://tidysoilr.in4metrix.dev/}
   \item \url{https://github.com/jmozez/tidysoilr}
   \item Report bugs at \url{https://github.com/jmozez/tidysoilr/issues}
 }
