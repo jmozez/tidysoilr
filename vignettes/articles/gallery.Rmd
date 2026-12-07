@@ -1,0 +1,43 @@
+---
+title: "Gallery"
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 4.5, dpi = 110, message = FALSE)
+```
+
+Every plot tidysoilr draws, with the code. All are ggplot2 objects.
+
+```{r setup}
+library(tidysoilr)
+library(ggplot2)
+prof <- soil_profile(png_profiles, id = profile, top = top, bottom = bottom, horizon = horizon)
+```
+
+## Soil profiles
+
+```{r profile, fig.height = 5.5}
+autoplot(prof, var = oc)
+```
+
+## Texture triangle
+
+```{r triangle, fig.height = 5.5}
+soil_texture_triangle(png_profiles, sand, silt, clay, colour = wrb_group)
+```
+
+## Water retention curves
+
+```{r retention}
+autoplot(soil_vg_fit(soil_retention_lab, h = h_cm, theta = theta, .by = sample))
+```
+
+## NIR spectra
+
+Raw and preprocessed (standard normal variate) spectra of `soil_nir`:
+
+```{r spectra}
+spec <- soil_spectra(soil_nir, starts_with("nm_"))
+autoplot(spec)
+autoplot(soil_snv(spec))
+```

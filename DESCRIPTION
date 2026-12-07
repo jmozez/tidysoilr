@@ -46,6 +46,7 @@ Suggests:
     aqp,
     dials,
     knitr,
+    resemble (>= 3.0.0),
     rmarkdown,
     sf,
     testthat (>= 3.0.0),
@@ -57,3 +58,4 @@ LazyData: true
 LazyDataCompression: xz
 Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.1.1
+VignetteBuilder: knitr
