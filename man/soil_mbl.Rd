@@ -64,9 +64,9 @@ estimation service. \emph{Soil Security}, 7, 100061.
 \doi{10.1016/j.soisec.2022.100061}
 }
 \seealso{
-Other parsnip models: 
-\code{\link{predict.soil_pls_fit}()},
-\code{\link{soil_pls}()},
-\code{\link{soil_pls_fit}()}
+Other parsnip models:
+\code{\link[=predict.soil_pls_fit]{predict.soil_pls_fit()}},
+\code{\link[=soil_pls]{soil_pls()}},
+\code{\link[=soil_pls_fit]{soil_pls_fit()}}
 }
 \concept{parsnip models}

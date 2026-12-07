@@ -33,6 +33,7 @@ head(predict(fit, nir))
 \seealso{
 Other parsnip models:
 \code{\link[=predict.soil_pls_fit]{predict.soil_pls_fit()}},
+\code{\link[=soil_mbl]{soil_mbl()}},
 \code{\link[=soil_pls]{soil_pls()}}
 }
 \concept{parsnip models}

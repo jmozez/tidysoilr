@@ -48,8 +48,10 @@ with depth?
 }
 }
 \examples{
-prof <- soil_profile(png_profiles, id = profile, top = top,
-  bottom = bottom, horizon = horizon)
+prof <- soil_profile(png_profiles,
+  id = profile, top = top,
+  bottom = bottom, horizon = horizon
+)
 soil_advise(prof, "carbon")
 soil_interpret(prof)
 }

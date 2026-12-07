@@ -28,6 +28,7 @@ head(predict(fit, nir, num_comp = 3))
 }
 \seealso{
 Other parsnip models:
+\code{\link[=soil_mbl]{soil_mbl()}},
 \code{\link[=soil_pls]{soil_pls()}},
 \code{\link[=soil_pls_fit]{soil_pls_fit()}}
 }
