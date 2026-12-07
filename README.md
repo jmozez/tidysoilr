@@ -56,12 +56,39 @@ scope are in [`inst/design.md`](inst/design.md).
 
 ## Installation
 
-Install the development version from GitHub:
+The quickest and most reliable way to install `tidysoilr` is from r-universe,
+which serves ready-made binaries for Windows and macOS. You do not need
+Rtools, Xcode or a compiler:
 
 ``` r
-# install.packages("pak")
-pak::pak("jmozez/tidysoilr")
+install.packages(
+  "tidysoilr",
+  repos = c("https://jmozez.r-universe.dev", "https://cloud.r-project.org")
+)
 ```
+
+Listing both repositories means every dependency (including heavy ones such
+as `sf` or `terra`) also arrives as a binary. Binaries are built for the
+current R release and the one before it, so update R first if you are
+more than a release behind. If anything goes wrong, see
+[Installation and troubleshooting](https://tidysoilr.in4metrix.dev/articles/installation.html).
+
+tidysoilr itself is pure R, so even a source install needs no compiler.
+A few suggested packages are needed only for particular features: aqp for
+`soil_as_aqp()`, sf when you pass sf objects (for example to
+`soil_spatial_block_cv()`), workflows for the modelling example below and
+dials for tuning `soil_pls()`. Install them when you need them:
+
+``` r
+install.packages(c("aqp", "sf", "workflows", "dials"))
+```
+
+**For developers only:** installing from GitHub with
+`pak::pak("jmozez/tidysoilr")` or `remotes::install_github("jmozez/tidysoilr")`
+builds from source. On Windows that needs
+[Rtools](https://cran.r-project.org/bin/windows/Rtools/), and on macOS it
+needs the Xcode command-line tools (and gfortran for some packages). Most
+users should use the r-universe line above instead.
 
 ## Example: Papua New Guinea soil profiles
 
@@ -274,6 +301,15 @@ optional:
   layers and other soil maps.
 - [tidyvisor](https://github.com/jmozez/tidyvisor) is the advisor that
   suggests which analysis fits a question and data set.
+
+Install the companions from r-universe in the same way:
+
+``` r
+install.packages(
+  c("tidymapr", "tidyvisor"),
+  repos = c("https://jmozez.r-universe.dev", "https://cloud.r-project.org")
+)
+```
 
 ## Licence
 
