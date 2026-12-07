@@ -40,6 +40,7 @@ Systems}, 58, 109-130. \doi{10.1016/S0169-7439(01)00155-1}
 \seealso{
 Other parsnip models:
 \code{\link[=predict.soil_pls_fit]{predict.soil_pls_fit()}},
+\code{\link[=soil_mbl]{soil_mbl()}},
 \code{\link[=soil_pls_fit]{soil_pls_fit()}}
 }
 \concept{parsnip models}

@@ -27,8 +27,8 @@
       # Preprocessing:    none
         sample profile depth   lon   lat  clay    oc nm_400 nm_420 nm_440 nm_460
         <chr>  <chr>   <chr> <dbl> <dbl> <dbl> <dbl>  <dbl>  <dbl>  <dbl>  <dbl>
-      1 N001   P01     0-15   149. -4.62  29.9  12    0.132  0.139  0.148  0.156
-      2 N002   P01     15-30  149. -4.62  26.7  23.6  0.109  0.117  0.124  0.132
+      1 N001   P01     0-15   149. -4.62  29.9  12    0.133  0.137  0.145  0.150
+      2 N002   P01     15-30  149. -4.62  26.7  23.6  0.118  0.123  0.126  0.131
       # i 118 more rows
       # i 101 more variables: nm_480 <dbl>, nm_500 <dbl>, nm_520 <dbl>, nm_540 <dbl>,
       #   nm_560 <dbl>, nm_580 <dbl>, nm_600 <dbl>, nm_620 <dbl>, nm_640 <dbl>,

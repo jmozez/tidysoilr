@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# tidysoilr
+# tidysoilr <a href="https://tidysoilr.in4metrix.dev/"><img src="man/figures/logo.png" align="right" height="139" alt="tidysoilr website" /></a>
 
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/jmozez/tidysoilr/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/jmozez/tidysoilr/actions/workflows/R-CMD-check.yaml)
@@ -212,6 +212,16 @@ prof |>
 #> 13 Luvisol       0        0      4           3    high
 ```
 
+## Ask tidyvisor
+
+`soil_interpret()` explains a result in plain sentences: the profiles
+and their depth issues, or the water retention fits, what to check next
+and how to report it, with the figure and methods for the paper.
+`soil_advise()` recommends the analysis (texture as log-ratios, carbon
+stocks to a fixed depth, profile-aware validation of spectral models)
+before it is run. With [tidyvisor](https://tidyvisor.in4metrix.dev)
+installed, `tidyvisor()` calls them for you.
+
 ## Example: water retention
 
 ``` r
@@ -270,10 +280,10 @@ dplyr::bind_rows(preds) |> soil_metrics(clay, .pred)
 #> # A tibble: 4 × 3
 #>   .metric .estimator .estimate
 #>   <chr>   <chr>          <dbl>
-#> 1 rmse    standard       2.88 
-#> 2 sep     standard       2.89 
-#> 3 rpiq    standard       6.95 
-#> 4 ccc     standard       0.980
+#> 1 rmse    standard       2.37 
+#> 2 sep     standard       2.37 
+#> 3 rpiq    standard       8.46 
+#> 4 ccc     standard       0.987
 ```
 
 ## Data

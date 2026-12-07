@@ -41,7 +41,7 @@ repo:
 navbar:
   bg: dark
   structure:
-    left: [install, reference, news, ecosystem, search, github]
+    left: [intro, install, reference, articles, news, ecosystem, search, github]
     right: []
   components:
     ecosystem:
@@ -74,6 +74,9 @@ navbar:
         - text: "tidysoilr: Soil analysis"
           icon: fa-mountain
           href: https://tidysoilr.in4metrix.dev/
+        - text: "tidypopr: Population ecology and genetics"
+          icon: fa-chart-line
+          href: https://tidypopr.in4metrix.dev/
     install:
       text: Install
       icon: fa-download
@@ -92,6 +95,11 @@ articles:
     navbar: ~
     contents:
       - articles/installation
+
+  - title: Examples
+    navbar: ~
+    contents:
+      - articles/gallery
 
 home:
   title: "tidysoilr: Tidy Tools for Soil Analysis"

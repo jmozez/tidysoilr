@@ -190,7 +190,7 @@ soil_hydrometer_lab <- tibble::tibble(
 
 # soil_nir: vis-NIR reflectance spectra simulated with absorption features
 # at 1400 nm and 1900 nm (water and hydroxyl), 2200 nm (clay minerals) and
-# a broad visible slope linked to organic carbon.
+# a broad visible slope linked to organic carbon (multiplicative darkening).
 n_s <- 120
 wl <- seq(400, 2480, by = 20)
 profile_id <- rep(sprintf("P%02d", 1:30), each = 4)
@@ -200,7 +200,10 @@ clay <- round(pmin(pmax(stats::rnorm(n_s, 35, 15), 3), 80), 1)
 oc <- round(pmax(stats::rlnorm(n_s, log(15), 0.6), 1), 1)
 gauss <- function(x, mu, s) exp(-0.5 * ((x - mu) / s)^2)
 spec <- t(vapply(seq_len(n_s), function(i) {
-  base <- 0.15 + 0.35 * (1 - exp(-(wl - 350) / 600)) - 0.004 * oc[i] * gauss(wl, 600, 300)
+  # organic carbon darkens the visible range multiplicatively, so reflectance
+  # falls towards zero at high carbon but never below it
+  base <- (0.15 + 0.35 * (1 - exp(-(wl - 350) / 600))) *
+    exp(-0.025 * oc[i] * gauss(wl, 600, 300))
   feat <- (0.0012 * clay[i] + 0.03) * gauss(wl, 1410, 30) +
     (0.0025 * clay[i] + 0.06) * gauss(wl, 1910, 45) +
     0.0020 * clay[i] * gauss(wl, 2205, 25)

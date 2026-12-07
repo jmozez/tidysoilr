@@ -1,0 +1,104 @@
+---
+title: "Get started with tidysoilr"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Get started with tidysoilr}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 4.5, dpi = 110, message = FALSE)
+```
+
+tidysoilr brings soil profiles, texture, carbon stocks, water retention and
+soil spectroscopy into the tidyverse and tidymodels. Profiles are tibbles
+that know their depths, so they survive dplyr verbs.
+
+```{r}
+library(tidysoilr)
+library(dplyr)
+library(ggplot2)
+```
+
+## Papua New Guinea soil profiles
+
+`png_profiles` holds real laboratory data for 32 profiles from Papua New
+Guinea, from the ISRIC WoSIS database. Declare the profile and depth
+columns once:
+
+```{r}
+prof <- soil_profile(png_profiles, id = profile, top = top, bottom = bottom,
+  horizon = horizon
+)
+glance(prof)
+```
+
+Two profiles have gaps or overlaps between horizons. Find them before
+computing anything that depends on depth:
+
+```{r}
+soil_profile_check(prof)
+```
+
+## Texture
+
+Sand, silt and clay are proportions of a whole: classify them, and analyse
+them as log-ratios.
+
+```{r}
+prof |>
+  soil_texture_class(sand, silt, clay) |>
+  count(texture, sort = TRUE)
+```
+
+```{r triangle, fig.height = 5.5}
+soil_texture_triangle(png_profiles, sand, silt, clay, colour = wrb_group)
+```
+
+## Organic carbon at standard depths
+
+Equal-area splines harmonise profiles sampled at different depths to the
+GlobalSoilMap depths:
+
+```{r}
+soil_spline(prof, oc, depths = c(0, 5, 15, 30, 60, 100)) |>
+  filter(profile == "PG0021")
+```
+
+## Carbon stocks to 30 cm
+
+```{r}
+stocks <- prof |>
+  soil_carbon_stock(oc, bulk_density, coarse = coarse_frag) |>
+  soil_carbon_total(soc_stock, from = 0, to = 30) |>
+  filter(coverage == 1)
+summary(stocks$soc_stock)
+```
+
+## Water retention
+
+van Genuchten curves fitted to laboratory retention data, and the
+available water in the top 30 cm:
+
+```{r}
+fits <- soil_vg_fit(soil_retention_lab, h = h_cm, theta = theta, .by = sample)
+fits |> soil_awc(thickness = 30) |> select(sample, alpha, n, awc, awc_mm) |> head()
+autoplot(fits)
+```
+
+## Ask tidyvisor
+
+`soil_interpret()` explains a result, says what to check next and how to
+report it; `soil_advise()` recommends the analysis before it is run. With
+[tidyvisor](https://tidyvisor.in4metrix.dev) installed, `tidyvisor()` calls
+them for you.
+
+```{r}
+soil_interpret(prof)
+```
+
+## Data
+
+`png_profiles` is real (ISRIC WoSIS; cite Batjes et al. 2024). The other
+example data are simulated to show the methods.
