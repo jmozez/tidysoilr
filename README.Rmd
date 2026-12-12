@@ -66,7 +66,7 @@ survive dplyr verbs, log-ratio handling of texture, spectral preprocessing
 as recipes steps that can be tuned and reapplied to new samples,
 resampling that respects profiles and space, and a PLS model with no
 Bioconductor dependency. The full survey and scope are in
-[`inst/design.md`](inst/design.md).
+[`inst/design.md`](https://github.com/jmozez/tidysoilr/blob/main/inst/design.md).
 
 ## Installation
 
