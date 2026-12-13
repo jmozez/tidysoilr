@@ -14,6 +14,7 @@
 [![Website](https://img.shields.io/badge/website-tidysoilr.in4metrix.dev-1A9E93)](https://tidysoilr.in4metrix.dev)
 [![Advice with tidyvisor](https://img.shields.io/badge/advice%20with-tidyvisor-1A9E93)](https://tidyvisor.in4metrix.dev)
 [![Maps with tidymapr](https://img.shields.io/badge/maps%20with-tidymapr-11376B)](https://tidymapr.in4metrix.dev)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25144991.svg)](https://doi.org/10.5281/zenodo.25144991)
 <!-- badges: end -->
 
 tidysoilr brings everyday soil laboratory, profile and spectroscopy
