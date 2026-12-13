@@ -1,4 +1,4 @@
-# tidysoilr (development version)
+# tidysoilr 0.1.0
 
 * Installation instructions now recommend r-universe binaries, so no
   Rtools, Xcode or compiler is needed, and there is a new Installation and
@@ -24,8 +24,6 @@
   coordinates are unchanged.
 * `soil_advise()` and `soil_interpret()` advise on and explain soil
   analyses, for tidyvisor.
-
-# tidysoilr 0.1.0
 
 * First version. Tidy tools for soil texture, particle-size analysis,
   physics and pedotransfer functions, water retention, equal-area depth
