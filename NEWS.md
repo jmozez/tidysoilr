@@ -1,4 +1,4 @@
-# tidysoilr (development version)
+# tidysoilr 0.1.1
 
 * `soil_carbon_total()` now returns a `<soil_carbon>` tibble. It still
   behaves like a plain tibble, and it can now be drawn with the new
