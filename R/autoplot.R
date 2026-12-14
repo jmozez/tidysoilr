@@ -126,6 +126,60 @@ autoplot.soil_retention <- function(object, ...) {
     ggplot2::theme_minimal()
 }
 
+#' Plot soil carbon stocks
+#'
+#' Draws the organic carbon stock of each profile to a fixed depth, from
+#' [soil_carbon_total()], largest first. Profiles whose layers cover only
+#' part of the depth interval are drawn lighter and marked, because their
+#' stock is an underestimate; profiles without a stock are left out and
+#' counted in the caption.
+#'
+#' @param object A `<soil_carbon>` from [soil_carbon_total()].
+#' @param max_profiles Maximum number of profiles to draw (the largest
+#'   stocks).
+#' @param ... Not used.
+#' @return A ggplot object.
+#' @family plots
+#' @export
+#' @examples
+#' stocks <- soil_profile(png_profiles, profile, top, bottom) |>
+#'   soil_carbon_stock(oc, bulk_density, coarse = coarse_frag) |>
+#'   soil_carbon_total(soc_stock, from = 0, to = 30)
+#' autoplot(stocks)
+autoplot.soil_carbon <- function(object, max_profiles = 40, ...) {
+  meta <- soil_meta(object)
+  check_integerish(max_profiles)
+  d <- as_plain_tibble(object)
+  missing <- sum(is.na(d[[meta$stock]]))
+  d <- d[!is.na(d[[meta$stock]]), , drop = FALSE]
+  if (!nrow(d)) {
+    cli::cli_abort("No profile has a stock to draw: every total is missing.")
+  }
+  shown <- min(nrow(d), max_profiles)
+  hidden <- if (nrow(d) > shown) sprintf("The %d largest of %d stocks are shown.", shown, nrow(d))
+  d <- utils::head(d[order(-d[[meta$stock]]), , drop = FALSE], shown)
+  d$.profile <- factor(d[[meta$id]], levels = rev(d[[meta$id]]))
+  d$.cover <- ifelse(d$coverage < 1, "Part of the depth (underestimate)", "Whole depth")
+  caption <- c(hidden, if (missing) {
+    if (missing == 1) "1 profile without a stock is not shown." else
+      sprintf("%d profiles without a stock are not shown.", missing)
+  })
+  caption <- if (length(caption)) paste(caption, collapse = " ")
+  ggplot2::ggplot(d, ggplot2::aes(x = .data[[meta$stock]], y = .data$.profile)) +
+    ggplot2::geom_segment(ggplot2::aes(x = 0, xend = .data[[meta$stock]], yend = .data$.profile),
+      colour = "grey75") +
+    ggplot2::geom_point(ggplot2::aes(fill = .data$.cover), shape = 21, size = 2.5,
+      colour = "#543005") +
+    ggplot2::scale_fill_manual(values = c("Whole depth" = "#BF812D",
+      "Part of the depth (underestimate)" = "#F6E8C3"), name = NULL) +
+    ggplot2::labs(
+      x = sprintf("Organic carbon stock, %s to %s cm (Mg C/ha)", meta$from, meta$to),
+      y = NULL, caption = caption
+    ) +
+    ggplot2::theme_minimal() +
+    ggplot2::theme(legend.position = "bottom")
+}
+
 #' Plot soil profiles
 #'
 #' Draws one panel per profile with a property plotted against depth, each

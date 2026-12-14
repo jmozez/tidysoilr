@@ -58,3 +58,24 @@ test_that("carbon totals prorate layers to a fixed depth", {
   expect_error(soil_carbon_total(df, s, from = 10, to = 5, id = id, top = top, bottom = bottom),
     "greater")
 })
+
+test_that("carbon totals are a soil_carbon class that plots and binds", {
+  prof <- soil_profile(png_profiles, profile, top, bottom) |>
+    soil_carbon_stock(oc, bulk_density, coarse = coarse_frag)
+  tot <- soil_carbon_total(prof, soc_stock, from = 0, to = 30)
+  expect_s3_class(tot, "soil_carbon")
+  expect_s3_class(tot, "tbl_df")
+  p <- autoplot(tot)
+  expect_s3_class(p, "ggplot")
+  expect_no_error(ggplot2::ggplot_build(p))
+  few <- autoplot(tot, max_profiles = 5)
+  expect_equal(nrow(few$data), 5)
+  expect_match(few$labels$caption, "The 5 largest of 7 stocks")
+  expect_s3_class(vctrs::vec_rbind(tot, tot), "soil_carbon")
+  expect_s3_class(tot[1:3, ], "soil_carbon")
+  df <- data.frame(id = c("A", "B"), top = 0, bottom = 30, s = c(NA, 10))
+  part <- soil_carbon_total(df, s, id = id, top = top, bottom = bottom)
+  expect_match(autoplot(part)$labels$caption, "1 profile without a stock")
+  none <- soil_carbon_total(df[1, ], s, id = id, top = top, bottom = bottom)
+  expect_error(autoplot(none), "every total is missing")
+})

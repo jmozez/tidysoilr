@@ -214,16 +214,19 @@ soil_carbon_stock <- function(.data, oc, bulk_density, coarse = NULL,
 #' @param from,to Limits of the interval (cm).
 #' @inheritParams soil_profile_check
 #'
-#' @return A tibble with one row per profile: the identifier, `from`, `to`,
-#'   the total stock (named after `stock`) and `coverage`, the share of the
-#'   interval with data (a total with coverage below 1 is an
-#'   underestimate).
+#' @return A `<soil_carbon>` tibble with one row per profile: the
+#'   identifier, `from`, `to`, the total stock (named after `stock`) and
+#'   `coverage`, the share of the interval with data (a total with coverage
+#'   below 1 is an underestimate). [autoplot()][autoplot.soil_carbon] draws
+#'   it and [soil_interpret()] explains it.
 #' @family soil carbon
 #' @export
 #' @examples
 #' prof <- soil_profile(png_profiles, profile, top, bottom) |>
 #'   soil_carbon_stock(oc, bulk_density)
-#' soil_carbon_total(prof, soc_stock, from = 0, to = 30)
+#' stocks <- soil_carbon_total(prof, soc_stock, from = 0, to = 30)
+#' stocks
+#' autoplot(stocks)
 soil_carbon_total <- function(.data, stock, from = 0, to = 30, id = NULL, top = NULL,
                               bottom = NULL) {
   check_data_frame(.data)
@@ -255,5 +258,6 @@ soil_carbon_total <- function(.data, stock, from = 0, to = 30, id = NULL, top = 
   out <- tibble::tibble(!!cols$id := ids, from = from, to = to)
   out[[stock_col]] <- unname(total)
   out$coverage <- unname(cover)
-  out
+  new_soil_tbl(out, list(id = cols$id, stock = stock_col, from = from, to = to,
+    required = c(cols$id, stock_col, "coverage")), "soil_carbon")
 }

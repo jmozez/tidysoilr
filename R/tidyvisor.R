@@ -110,7 +110,7 @@ soil_interpret <- function(x, ...) UseMethod("soil_interpret")
 soil_interpret.default <- function(x, ...) {
   cli::cli_abort(c(
     "tidysoilr cannot explain an object of class {.cls {class(x)}}.",
-    i = "It explains {.fn soil_profile} tables and {.fn soil_vg_fit} water retention fits."
+    i = "It explains {.fn soil_profile} tables, {.fn soil_vg_fit} water retention fits and {.fn soil_carbon_total} stocks."
   ))
 }
 
@@ -172,5 +172,36 @@ soil_interpret.soil_retention <- function(x, ...) {
     soil_methods("the pressure heads measured, the van Genuchten-Mualem model (m = 1 - 1/n) and the heads for field capacity and wilting point")
   )
   soil_interp(list(`Water retention` = Filter(Negate(is.null), lines)), after, paper)
+}
+#' @export
+soil_interpret.soil_carbon <- function(x, ...) {
+  meta <- soil_meta(x)
+  v <- x[[meta$stock]]
+  ok <- !is.na(v)
+  part <- ok & x$coverage < 1
+  depth <- sprintf("%s to %s cm", meta$from, meta$to)
+  lines <- c(
+    if (any(ok)) {
+      sprintf(
+        "Organic carbon stocks, %s, for %d profiles: mean %s Mg C/ha (median %s, range %s to %s).",
+        depth, sum(ok), soil_num(mean(v[ok])), soil_num(stats::median(v[ok])), soil_num(min(v[ok])), soil_num(max(v[ok]))
+      )
+    } else {
+      sprintf("No profile has a stock for %s.", depth)
+    },
+    if (any(!ok)) sprintf("%d of %d profiles have no stock: a layer in the interval lacks a value the stock needs (organic carbon, bulk density or, if given, coarse fragments).", sum(!ok), length(v)),
+    if (any(part)) sprintf(if (sum(part) == 1) "%d profile covers only part of the interval (coverage below 1), so its stock is an underestimate: %s." else "%d profiles cover only part of the interval (coverage below 1), so their stocks are underestimates: %s.", sum(part), paste(utils::head(x[[meta$id]][part], 6), collapse = ", "))
+  )
+  after <- c(
+    if (any(!ok)) "Fill missing bulk density with a pedotransfer function (soil_ptf_bd()) and say how many values were predicted, or report those profiles as missing; do not average only the complete ones without saying so.",
+    "To compare land uses or dates, compare stocks at equivalent soil mass (soil_carbon_esm()), because a change in bulk density changes a fixed-depth stock even when the carbon does not change.",
+    "Profiles are the independent units: give the spread between profiles (standard deviation or interval), not only the mean."
+  )
+  paper <- c(
+    if (any(ok)) sprintf("Results: 'Soil organic carbon stocks (%s) averaged %s Mg C/ha (range %s to %s, n = %d profiles).'", depth, soil_num(mean(v[ok])), soil_num(min(v[ok])), soil_num(max(v[ok])), sum(ok)),
+    "Figure: the stock of each profile, with incomplete ones marked: autoplot(stocks)", soil_fig_rules,
+    soil_methods(sprintf("how organic carbon, bulk density and coarse fragments were measured, the depth interval (%s) and how layers crossing it were prorated, and how missing bulk density was handled", depth))
+  )
+  soil_interp(list(`Carbon stocks` = Filter(Negate(is.null), lines)), after, paper)
 }
 # nolint end

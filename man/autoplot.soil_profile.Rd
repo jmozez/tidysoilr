@@ -29,6 +29,7 @@ autoplot(prof, clay, max_profiles = 6)
 }
 \seealso{
 Other plots:
+\code{\link[=autoplot.soil_carbon]{autoplot.soil_carbon()}},
 \code{\link[=autoplot.soil_retention]{autoplot.soil_retention()}},
 \code{\link[=autoplot.soil_spectra]{autoplot.soil_spectra()}},
 \code{\link[=soil_texture_triangle]{soil_texture_triangle()}}
