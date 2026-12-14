@@ -190,7 +190,7 @@ soil_interpret.soil_carbon <- function(x, ...) {
       sprintf("No profile has a stock for %s.", depth)
     },
     if (any(!ok)) sprintf("%d of %d profiles have no stock: a layer in the interval lacks a value the stock needs (organic carbon, bulk density or, if given, coarse fragments).", sum(!ok), length(v)),
-    if (any(part)) sprintf("%s only part of the interval (coverage below 1), so %s underestimates: %s.", if (sum(part) == 1) "1 profile covers" else paste(sum(part), "profiles cover"), if (sum(part) == 1) "its stock is an" else "their stocks are", paste(utils::head(x[[meta$id]][part], 6), collapse = ", "))
+    if (any(part)) sprintf(if (sum(part) == 1) "%d profile covers only part of the interval (coverage below 1), so its stock is an underestimate: %s." else "%d profiles cover only part of the interval (coverage below 1), so their stocks are underestimates: %s.", sum(part), paste(utils::head(x[[meta$id]][part], 6), collapse = ", "))
   )
   after <- c(
     if (any(!ok)) "Fill missing bulk density with a pedotransfer function (soil_ptf_bd()) and say how many values were predicted, or report those profiles as missing; do not average only the complete ones without saying so.",

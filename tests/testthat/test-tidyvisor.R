@@ -31,5 +31,6 @@ test_that("soil_interpret() explains carbon stock totals", {
   expect_match(txt, "Mg C/ha")
   expect_match(txt, "soil_carbon_esm")
   deep <- soil_carbon_total(prof, soc_stock, from = 0, to = 300)
-  expect_match(paste(unlist(soil_interpret(deep)), collapse = " "), "underestimates")
+  expect_match(paste(unlist(soil_interpret(deep)), collapse = " "), "stocks are underestimates")
+  expect_match(txt, "1 profile covers only part of the interval .* its stock is an underestimate: ")
 })
