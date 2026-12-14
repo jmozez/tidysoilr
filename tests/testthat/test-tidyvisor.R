@@ -20,3 +20,16 @@ test_that("soil_interpret() explains profiles and retention fits", {
   expect_error(soil_interpret(1), "cannot explain")
   expect_message(print(i), "what the results show")
 })
+
+test_that("soil_interpret() explains carbon stock totals", {
+  prof <- soil_profile(png_profiles, profile, top, bottom) |>
+    soil_carbon_stock(oc, bulk_density, coarse = coarse_frag)
+  tot <- soil_carbon_total(prof, soc_stock, from = 0, to = 30)
+  i <- soil_interpret(tot)
+  txt <- paste(unlist(i), collapse = " ")
+  expect_match(txt, "Organic carbon stocks, 0 to 30 cm")
+  expect_match(txt, "Mg C/ha")
+  expect_match(txt, "soil_carbon_esm")
+  deep <- soil_carbon_total(prof, soc_stock, from = 0, to = 300)
+  expect_match(paste(unlist(soil_interpret(deep)), collapse = " "), "underestimates")
+})

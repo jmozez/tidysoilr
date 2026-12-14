@@ -41,6 +41,7 @@ soil_texture_triangle(NULL, system = "fao")
 }
 \seealso{
 Other plots:
+\code{\link[=autoplot.soil_carbon]{autoplot.soil_carbon()}},
 \code{\link[=autoplot.soil_profile]{autoplot.soil_profile()}},
 \code{\link[=autoplot.soil_retention]{autoplot.soil_retention()}},
 \code{\link[=autoplot.soil_spectra]{autoplot.soil_spectra()}}

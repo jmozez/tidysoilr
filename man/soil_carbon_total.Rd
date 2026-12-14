@@ -27,10 +27,11 @@ identifier and depth columns. Taken from a \verb{<soil_profile>} when not
 given.}
 }
 \value{
-A tibble with one row per profile: the identifier, \code{from}, \code{to},
-the total stock (named after \code{stock}) and \code{coverage}, the share of the
-interval with data (a total with coverage below 1 is an
-underestimate).
+A \verb{<soil_carbon>} tibble with one row per profile: the
+identifier, \code{from}, \code{to}, the total stock (named after \code{stock}) and
+\code{coverage}, the share of the interval with data (a total with coverage
+below 1 is an underestimate). \link[=autoplot.soil_carbon]{autoplot()} draws
+it and \code{\link[=soil_interpret]{soil_interpret()}} explains it.
 }
 \description{
 Sums a per-layer stock (for example from \code{\link[=soil_carbon_stock]{soil_carbon_stock()}}) over a
@@ -41,7 +42,9 @@ interval limits by thickness. Comparing stocks to a fixed depth, such as
 \examples{
 prof <- soil_profile(png_profiles, profile, top, bottom) |>
   soil_carbon_stock(oc, bulk_density)
-soil_carbon_total(prof, soc_stock, from = 0, to = 30)
+stocks <- soil_carbon_total(prof, soc_stock, from = 0, to = 30)
+stocks
+autoplot(stocks)
 }
 \seealso{
 Other soil carbon:

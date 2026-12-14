@@ -27,6 +27,7 @@ autoplot(soil_savgol(spec, deriv = 1))
 }
 \seealso{
 Other plots:
+\code{\link[=autoplot.soil_carbon]{autoplot.soil_carbon()}},
 \code{\link[=autoplot.soil_profile]{autoplot.soil_profile()}},
 \code{\link[=autoplot.soil_retention]{autoplot.soil_retention()}},
 \code{\link[=soil_texture_triangle]{soil_texture_triangle()}}

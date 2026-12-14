@@ -194,6 +194,27 @@ vec_cast.soil_retention.data.frame <- function(x, to, ...) soil_cast(x, to, ...)
 #' @export
 vec_cast.data.frame.soil_retention <- function(x, to, ...) vctrs::df_cast(x, to, ...)
 
+#' @export
+vec_ptype2.soil_carbon.soil_carbon <- function(x, y, ...) soil_ptype2(x, y, ...)
+#' @export
+vec_ptype2.soil_carbon.tbl_df <- function(x, y, ...) vctrs::tib_ptype2(x, y, ...)
+#' @export
+vec_ptype2.tbl_df.soil_carbon <- function(x, y, ...) vctrs::tib_ptype2(x, y, ...)
+#' @export
+vec_ptype2.soil_carbon.data.frame <- function(x, y, ...) vctrs::tib_ptype2(x, y, ...)
+#' @export
+vec_ptype2.data.frame.soil_carbon <- function(x, y, ...) vctrs::tib_ptype2(x, y, ...)
+#' @export
+vec_cast.soil_carbon.soil_carbon <- function(x, to, ...) soil_cast(x, to, ...)
+#' @export
+vec_cast.soil_carbon.tbl_df <- function(x, to, ...) soil_cast(x, to, ...)
+#' @export
+vec_cast.tbl_df.soil_carbon <- function(x, to, ...) vctrs::tib_cast(x, to, ...)
+#' @export
+vec_cast.soil_carbon.data.frame <- function(x, to, ...) soil_cast(x, to, ...)
+#' @export
+vec_cast.data.frame.soil_carbon <- function(x, to, ...) vctrs::df_cast(x, to, ...)
+
 # Constructors ---------------------------------------------------------------
 
 #' Soil profile (horizon) table

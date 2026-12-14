@@ -1,3 +1,11 @@
+# tidysoilr (development version)
+
+* `soil_carbon_total()` now returns a `<soil_carbon>` tibble. It still
+  behaves like a plain tibble, and it can now be drawn with the new
+  `autoplot()` method (the stock of each profile, largest first, with
+  profiles that cover only part of the depth marked as underestimates) and
+  explained with `soil_interpret()`.
+
 # tidysoilr 0.1.0
 
 * Installation instructions now recommend r-universe binaries, so no

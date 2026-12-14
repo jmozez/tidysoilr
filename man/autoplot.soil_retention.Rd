@@ -25,6 +25,7 @@ autoplot(fits)
 }
 \seealso{
 Other plots:
+\code{\link[=autoplot.soil_carbon]{autoplot.soil_carbon()}},
 \code{\link[=autoplot.soil_profile]{autoplot.soil_profile()}},
 \code{\link[=autoplot.soil_spectra]{autoplot.soil_spectra()}},
 \code{\link[=soil_texture_triangle]{soil_texture_triangle()}}
